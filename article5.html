@@ -156,44 +156,55 @@ cscript "%TEMP%\6202033" //nologo && del "%TEMP%\6202033" /f</code></pre>
 <h2>4. Analisi del payload PowerShell (6202033.ps1)</h2>
 
 <h3>Raccolta informazioni</h3>
+<p>All’avvio, il payload PowerShell inizia una fase di raccolta informazioni complete sulla macchina vittima. Questi dati servono al C2 per avere un inventario iniziale della macchina compromessa e adattare eventuali comandi.</p>
 <ul>
-<li>Utente: <code>$env:USERNAME</code></li>
-<li>Hostname: <code>$env:COMPUTERNAME</code></li>
-<li>Timezone</li>
-<li>Uptime e data installazione OS</li>
-<li>Modello macchina e CPU</li>
-<li>Versione del sistema operativo</li>
+    <li><strong>Utente:</strong> <code>$env:USERNAME</code> – nome dell’utente corrente</li>
+    <li><strong>Hostname:</strong> <code>$env:COMPUTERNAME</code> – nome del computer</li>
+    <li><strong>Timezone:</strong> identificazione del fuso orario per eventuale programmazione dei comandi</li>
+    <li><strong>Uptime e data installazione OS:</strong> informazioni su quanto tempo il sistema è attivo e la data di installazione</li>
+    <li><strong>Modello macchina e CPU:</strong> dettagli hardware utili per capire architettura e capacità del dispositivo</li>
+    <li><strong>Versione del sistema operativo:</strong> utile per selezionare payload compatibili o bypass specifici</li>
 </ul>
 <figure style="text-align:center; margin:20px 0;">
-    <img src="immagini/immagine2.png" alt="PS1" style="max-width:100%; height:auto;">
-    <figcaption style="font-size:13px; color:#555;">Fig. 2 — PS1.</figcaption>
+    <img src="immagini/immagine2.png" alt="Raccolta informazioni dal payload PS1" style="max-width:100%; height:auto;">
+    <figcaption style="font-size:13px; color:#555;">Fig. 2 — Schermata della raccolta informazioni eseguita dal payload PS1.</figcaption>
 </figure>
+
 <h3>Persistenza</h3>
+<p>Il malware garantisce la persistenza attraverso un file batch che si autoavvia ad ogni login, permettendo l’esecuzione continua senza intervento dell’utente:</p>
 <ul>
-<li>File <code>system.bat</code> salvato in <code>C:\ProgramData\</code></li>
-<li>Nascosto</li>
-<li>Registrato in <code>HKCU\Software\Microsoft\Windows\CurrentVersion\Run</code></li>
+    <li><strong>File:</strong> <code>system.bat</code>, salvato in <code>C:\ProgramData\</code></li>
+    <li><strong>Nascosto:</strong> il file viene creato in modalità nascosta per eludere l’attenzione dell’utente</li>
+    <li><strong>Registrazione in:</strong> <code>HKCU\Software\Microsoft\Windows\CurrentVersion\Run</code> – permette l’esecuzione automatica all’avvio di Windows</li>
 </ul>
 <figure style="text-align:center; margin:20px 0;">
-    <img src="immagini/immagine3.png" alt="PS1" style="max-width:100%; height:auto;">
-    <figcaption style="font-size:13px; color:#555;">Fig. 2 — .BAT</figcaption>
+    <img src="immagini/immagine3.png" alt="Persistenza con file BAT" style="max-width:100%; height:auto;">
+    <figcaption style="font-size:13px; color:#555;">Fig. 3 — File <code>system.bat</code> utilizzato per la persistenza del malware.</figcaption>
 </figure>
+
 <h3>Funzioni principali</h3>
+<p>Il payload PS1 include diverse funzioni chiave per comunicare con il C2 e controllare il sistema compromesso:</p>
 <ul>
-<li>Get-Response → comunicazione con C2</li>
-<li>Do-Action-Ijt → injection di payload in memoria</li>
-<li>Do-Run-Scpt → esecuzione comandi PowerShell</li>
-<li>Do-Action-Scpt → esecuzione script remoti (RCE)</li>
-<li>Get-DetailedFileList → enumerazione file system</li>
-<li>Process-Request → gestione comandi dal C2</li>
-<li>Init-Dir-Info → mappatura iniziale del sistema</li>
+    <li><strong>Get-Response:</strong> gestione della comunicazione con il server C2</li>
+    <li><strong>Do-Action-Ijt:</strong> iniezione di payload in memoria, evitando la scrittura su disco (fileless)</li>
+    <li><strong>Do-Run-Scpt:</strong> esecuzione di comandi PowerShell inviati dal C2</li>
+    <li><strong>Do-Action-Scpt:</strong> esecuzione remota di script (RCE) ricevuti dal server</li>
+    <li><strong>Get-DetailedFileList:</strong> enumerazione dei file e delle cartelle del filesystem con metadati</li>
+    <li><strong>Process-Request:</strong> gestione e orchestrazione dei comandi ricevuti dal C2</li>
+    <li><strong>Init-Dir-Info:</strong> mappatura iniziale delle directory e dello stato del filesystem</li>
 </ul>
 
 <h3>Comportamento operativo</h3>
 <p>
-Al primo avvio: invia dati completi della macchina al server C2.<br>
-Successivamente: entra in loop, ogni 60 secondi invia beacon e riceve comandi remoti.
+All’avvio, il malware invia una panoramica completa della macchina al server C2, includendo informazioni di sistema, file e processi attivi. <br>
+Dopo questa fase iniziale, entra in un loop infinito di monitoraggio e comunicazione:
 </p>
+<ul>
+    <li>Ogni 60 secondi invia un beacon al C2</li>
+    <li>Riceve eventuali comandi remoti</li>
+    <li>Esegue istruzioni inviate dal server, inclusa l’esecuzione di payload aggiuntivi o script RCE</li>
+</ul>
+<p>Questo comportamento consente al malware di mantenere un controllo persistente e flessibile sul sistema compromesso senza intervento dell’utente.</p>
 
 <figure style="text-align:center; margin:20px 0;">
     <img src="immagini/immagine4.png" alt="PS1" style="max-width:100%; height:auto;">
