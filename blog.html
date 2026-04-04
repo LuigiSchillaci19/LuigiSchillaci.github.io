@@ -42,6 +42,44 @@
             <section class="blog-header">
                 <h1>Il Mio Blog</h1>
             </section>
+            <article class="article-card" data-article="5">
+    <div class="article-header">
+        <span class="article-date">4 Aprile 2026</span>
+        <span class="article-category">Malware Analysis</span>
+    </div>
+    <h2>Supply Chain Attack su Node.js e Axios</h2>
+    <div class="article-preview">
+        <p>
+            Analisi di un supply chain attack su Node.js che ha coinvolto la libreria Axios. Studio della funzione main, deobfuscazione tramite _trans_2, ricostruzione dei comandi per macOS, Windows e Linux e analisi del payload PowerShell.
+        </p>
+    </div>
+    <div class="article-actions">
+        <button class="btn-expand" onclick="toggleArticlePreview(5)">
+            Espandi anteprima
+        </button>
+        <a href="article5.html" class="btn btn-primary">Leggi tutto</a>
+    </div>
+    <div class="article-full-preview" id="preview-5" style="display: none;">
+        <p>
+            Ho analizzato la funzione main del pacchetto malevolo, ricostruendo la logica di riconoscimento del sistema operativo e il flusso di esecuzione dei comandi. La funzione <code>_trans_2</code> decodifica dinamicamente le stringhe offuscate, consentendo di ottenere i payload eseguiti su ciascun OS.
+        </p>
+        <p>
+            Con la chiave <code>ord = "OrDeR_7077"</code> e l’array offuscato, è stato possibile deobfuscate i comandi per macOS, Windows e Linux/Unix, analizzando anche il payload PowerShell (.ps1) per Windows e gli script AppleScript/Python per gli altri sistemi.
+        </p>
+        <figure style="text-align:center; margin:20px 0;">
+            <img src="immagini/immagine1.png" alt="Supply Chain Attack Axios overview" style="max-width:100%; height:auto;">
+            <figcaption style="font-size:13px; color:#555;">Fig. 1 — Panoramica dell’attacco supply chain su Axios.</figcaption>
+        </figure>
+        <figure style="text-align:center; margin:20px 0;">
+            <img src="immagini/immagine2.png" alt="Payload PowerShell" style="max-width:100%; height:auto;">
+            <figcaption style="font-size:13px; color:#555;">Fig. 2 — Payload PowerShell (Windows)</figcaption>
+        </figure>
+        <figure style="text-align:center; margin:20px 0;">
+            <img src="immagini/immagine3.png" alt="Persistenza .bat" style="max-width:100%; height:auto;">
+            <figcaption style="font-size:13px; color:#555;">Fig. 3 — File .BAT per persistenza su Windows</figcaption>
+        </figure>
+    </div>
+</article>
             <article class="article-card" data-article="4"> <div class="article-header"> <span class="article-date">19 Ottobre 2025</span> <span class="article-category">Malware Analysis</span> </div> <h2>Obfuscamento di macro all’interno di un documento Word malevolo</h2> <div class="article-preview"> <p> Analisi di un documento Word contenente macro malevole offuscate. Ricostruzione del codice, decodifica delle funzioni e individuazione degli IOC. </p> </div> <div class="article-actions"> <button class="btn-expand" onclick="toggleArticlePreview(4)">Espandi anteprima</button> <a href="article4.html" class="btn btn-primary">Leggi tutto</a> </div> <div class="article-full-preview" id="preview-4" style="display: none;"> <p> L’articolo esplora la struttura e il funzionamento di una macro offuscata trovata in un documento Word malevolo. Dopo aver identificato e rimosso array e funzioni non utilizzati, viene analizzata la funzione principale <code>change</code>, che decodifica stringhe tramite <code>StrConv(...,64)</code> e <code>Split</code>. Successivamente si analizza la logica del main, che sfrutta campi <code>InlineShapes().AlternativeText</code> per memorizzare codice base64 da decodificare e ricostruire dinamicamente. </p> <p> Ricostruendo il tutto, si ottiene un codice che scarica un file binario da un dominio malevolo (non più attivo) — consentendo comunque di estrarre indicatori di compromissione (IOC) utili per bloccare la catena di infezione. </p> </div> </article>
             <article class="article-card" data-article="3">
                         <div class="article-header">
