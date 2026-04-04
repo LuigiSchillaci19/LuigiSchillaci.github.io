@@ -174,8 +174,7 @@ cscript "%TEMP%\6202033" //nologo && del "%TEMP%\6202033" /f</code></pre>
 <p>Il malware garantisce la persistenza attraverso un file batch che si autoavvia ad ogni login, permettendo l’esecuzione continua senza intervento dell’utente:</p>
 <ul>
     <li><strong>File:</strong> <code>system.bat</code>, salvato in <code>C:\ProgramData\</code></li>
-    <li><strong>Nascosto:</strong> il file viene creato in modalità nascosta per eludere l’attenzione dell’utente</li>
-    <li><strong>Registrazione in:</strong> <code>HKCU\Software\Microsoft\Windows\CurrentVersion\Run</code> – permette l’esecuzione automatica all’avvio di Windows</li>
+    <li><strong>RegistryKey:</strong> <code>HKCU\Software\Microsoft\Windows\CurrentVersion\Run</code> – permette l’esecuzione automatica all’avvio di Windows</li>
 </ul>
 <figure style="text-align:center; margin:20px 0;">
     <img src="immagini/immagine3.png" alt="Persistenza con file BAT" style="max-width:100%; height:auto;">
@@ -186,9 +185,9 @@ cscript "%TEMP%\6202033" //nologo && del "%TEMP%\6202033" /f</code></pre>
 <p>Il payload PS1 include diverse funzioni chiave per comunicare con il C2 e controllare il sistema compromesso:</p>
 <ul>
     <li><strong>Get-Response:</strong> gestione della comunicazione con il server C2</li>
-    <li><strong>Do-Action-Ijt:</strong> iniezione di payload in memoria, evitando la scrittura su disco (fileless)</li>
+    <li><strong>Do-Action-Ijt:</strong> iniezione di payload in memoria, evitando la scrittura su disco</li>
     <li><strong>Do-Run-Scpt:</strong> esecuzione di comandi PowerShell inviati dal C2</li>
-    <li><strong>Do-Action-Scpt:</strong> esecuzione remota di script (RCE) ricevuti dal server</li>
+    <li><strong>Do-Action-Scpt:</strong> esecuzione remota di script (RCE)</li>
     <li><strong>Get-DetailedFileList:</strong> enumerazione dei file e delle cartelle del filesystem con metadati</li>
     <li><strong>Process-Request:</strong> gestione e orchestrazione dei comandi ricevuti dal C2</li>
     <li><strong>Init-Dir-Info:</strong> mappatura iniziale delle directory e dello stato del filesystem</li>
