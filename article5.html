@@ -75,12 +75,7 @@ Axios non è stato compromesso direttamente: il vettore era una dipendenza malev
 <h3>Ingresso nella supply chain</h3>
 <p>Dipendenza malevola introdotta:</p>
 <pre><code>plain-crypto-js: "^4.2.1"</code></pre>
-<p>Questa dipendenza conteneva codice offuscato progettato per:</p>
-<ul>
-<li>Scaricare payload remoti</li>
-<li>Eseguirli dinamicamente</li>
-<li>Adattarsi al sistema operativo della vittima</li>
-</ul>
+<p>Questa dipendenza conteneva codice offuscato progettato per scaricare payload malevoli, dopo un’accurata enumerazione del sistema operativo della vittima, per poi continuare con la catena d’attacco.</p>
 
 <h3>Funzioni di decodifica</h3>
 <p>Il malware utilizza due funzioni principali:</p>
@@ -161,20 +156,23 @@ cscript "%TEMP%\6202033" //nologo && del "%TEMP%\6202033" /f</code></pre>
     <li><strong>Utente:</strong> <code>$env:USERNAME</code> – nome dell’utente corrente</li>
     <li><strong>Hostname:</strong> <code>$env:COMPUTERNAME</code> – nome del computer</li>
     <li><strong>Timezone:</strong> identificazione del fuso orario per eventuale programmazione dei comandi</li>
-    <li><strong>Uptime e data installazione OS:</strong> informazioni su quanto tempo il sistema è attivo e la data di installazione</li>
-    <li><strong>Modello macchina e CPU:</strong> dettagli hardware utili per capire architettura e capacità del dispositivo</li>
-    <li><strong>Versione del sistema operativo:</strong> utile per selezionare payload compatibili o bypass specifici</li>
+    <li><strong>Uptime:</strong> <code>$bootTime</code> – ultima accensione della macchina</li>
+    <li><strong>Data installazione OS:</strong> data di installazione del sistema operativo</li>
+    <li><strong>Modello macchina</strong></li>
+    <li><strong>CPU</strong> </li>
+    <li><strong>Versione OS</strong></li>
 </ul>
+
 <figure style="text-align:center; margin:20px 0;">
     <img src="immagini/immagine2.png" alt="Raccolta informazioni dal payload PS1" style="max-width:100%; height:auto;">
     <figcaption style="font-size:13px; color:#555;">Fig. 2 — Schermata della raccolta informazioni eseguita dal payload PS1.</figcaption>
 </figure>
 
 <h3>Persistenza</h3>
-<p>Il malware garantisce la persistenza attraverso un file batch che si autoavvia ad ogni login, permettendo l’esecuzione continua senza intervento dell’utente:</p>
+<p>Il malware garantisce la persistenza creando un file batch che si autoavvia ad ogni login, permettendo l’esecuzione continua senza intervento dell’utente. La chiave di registro è camuffata per sembrare un aggiornamento di Windows:</p>
 <ul>
     <li><strong>File:</strong> <code>system.bat</code>, salvato in <code>C:\ProgramData\</code></li>
-    <li><strong>RegistryKey:</strong> <code>HKCU\Software\Microsoft\Windows\CurrentVersion\Run</code> – permette l’esecuzione automatica all’avvio di Windows</li>
+    <li><strong>Registry Key:</strong> <code>HKCU\Software\Microsoft\Windows\CurrentVersion\Run\MicrosoftUpdate</code> – punta al file batch per l’esecuzione automatica all’avvio</li>
 </ul>
 <figure style="text-align:center; margin:20px 0;">
     <img src="immagini/immagine3.png" alt="Persistenza con file BAT" style="max-width:100%; height:auto;">
