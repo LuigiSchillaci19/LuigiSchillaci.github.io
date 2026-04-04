@@ -66,10 +66,6 @@ L’attacco è attribuito al gruppo UNC1069, noto per operazioni di cyber spiona
 Axios non è stato compromesso direttamente: il vettore era una dipendenza transitiva malevola.
 </p>
 
-<figure style="text-align:center; margin:20px 0;">
-    <img src="immagini/immagine1.png" alt="Supply Chain Attack Axios overview" style="max-width:100%; height:auto;">
-    <figcaption style="font-size:13px; color:#555;">Fig. 1 — Panoramica dell’attacco supply chain su Axios.</figcaption>
-</figure>
 </section>
 
 <hr>
@@ -104,19 +100,14 @@ Chiave utilizzata:
 <pre><code>ord = "OrDeR_7077"</code></pre>
 </p>
 
-<figure style="text-align:center; margin:20px 0;">
-    <img src="immagini/immagine2.png" alt="Funzioni di deobfuscazione _trans_1 e _trans_2" style="max-width:100%; height:auto;">
-    <figcaption style="font-size:13px; color:#555;">Fig. 2 — Funzioni principali del malware: _trans_1 e _trans_2.</figcaption>
-</figure>
-
 <h3>Deobfuscazione</h3>
 <p>
 Uno script di deobfuscazione utilizza la chiave e l’array di stringhe offuscate per ricostruire i comandi effettivi del malware per ciascun sistema operativo.
 </p>
 
 <figure style="text-align:center; margin:20px 0;">
-    <img src="immagini/immagine3.png" alt="Script di deobfuscazione" style="max-width:100%; height:auto;">
-    <figcaption style="font-size:13px; color:#555;">Fig. 3 — Script sviluppato per deoffuscare i comandi del malware.</figcaption>
+    <img src="immagini/immagine1.png" alt="Supply Chain Attack Axios overview" style="max-width:100%; height:auto;">
+    <figcaption style="font-size:13px; color:#555;">Fig. 1 — Panoramica dell’attacco supply chain su Axios.</figcaption>
 </figure>
 
 </section>
@@ -181,14 +172,20 @@ cscript "%TEMP%\6202033" //nologo && del "%TEMP%\6202033" /f</code></pre>
 <li>Modello macchina e CPU</li>
 <li>Versione del sistema operativo</li>
 </ul>
-
+<figure style="text-align:center; margin:20px 0;">
+    <img src="immagini/immagine2.png" alt="PS1" style="max-width:100%; height:auto;">
+    <figcaption style="font-size:13px; color:#555;">Fig. 2 — PS1.</figcaption>
+</figure>
 <h3>Persistenza</h3>
 <ul>
 <li>File <code>system.bat</code> salvato in <code>C:\ProgramData\</code></li>
 <li>Nascosto</li>
 <li>Registrato in <code>HKCU\Software\Microsoft\Windows\CurrentVersion\Run</code></li>
 </ul>
-
+<figure style="text-align:center; margin:20px 0;">
+    <img src="immagini/immagine3.png" alt="PS1" style="max-width:100%; height:auto;">
+    <figcaption style="font-size:13px; color:#555;">Fig. 2 — .BAT</figcaption>
+</figure>
 <h3>Funzioni principali</h3>
 <ul>
 <li>Get-Response → comunicazione con C2</li>
@@ -207,8 +204,8 @@ Successivamente: entra in loop, ogni 60 secondi invia beacon e riceve comandi re
 </p>
 
 <figure style="text-align:center; margin:20px 0;">
-    <img src="immagini/immagine7.png" alt="Analisi payload PowerShell" style="max-width:100%; height:auto;">
-    <figcaption style="font-size:13px; color:#555;">Fig. 7 — Analisi del payload PowerShell 6202033.ps1 e comportamento fileless.</figcaption>
+    <img src="immagini/immagine4.png" alt="PS1" style="max-width:100%; height:auto;">
+    <figcaption style="font-size:13px; color:#555;">Fig. 2 — Main Function</figcaption>
 </figure>
 
 </section>
